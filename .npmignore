@@ -1,2 +1,5 @@
 pnpm-lock.yaml
 eslint.config.js
+.github
+release-please-config.json
+.release-please-manifest.json

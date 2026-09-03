@@ -4,6 +4,7 @@
   "description": "RESTful Bahá'í date API",
   "main": "api/controllers/bDateController.js",
   "type": "module",
+  "packageManager": "pnpm@11.24.0",
   "exports": {
     ".": {
       "types": "./dist/api/controllers/bDateController.d.ts",
@@ -26,7 +27,7 @@
     "test": "echo \"Error: No test specified\" && exit 1"
   },
   "engines": {
-    "node": "^20.11.0 || >=22.16.0"
+    "node": ">=22.16.0"
   },
   "repository": {
     "type": "git",
