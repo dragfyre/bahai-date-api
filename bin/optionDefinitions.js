@@ -1,4 +1,4 @@
-import {readFile} from 'fs/promises';
+import {readFile} from 'node:fs/promises';
 
 const pkg = JSON.parse(
   // @ts-expect-error Ok

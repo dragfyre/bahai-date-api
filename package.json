@@ -4,6 +4,7 @@
   "description": "RESTful Bahá'í date API",
   "main": "api/controllers/bDateController.js",
   "type": "module",
+  "packageManager": "pnpm@12.14.0",
   "exports": {
     ".": {
       "types": "./dist/api/controllers/bDateController.d.ts",
@@ -14,7 +15,8 @@
     "bahai-date": "./bin/bahai-date-api.js"
   },
   "scripts": {
-    "attw": "attw --pack .",
+    "prepublishOnly": "pnpm tsc && pnpm attw",
+    "attw": "attw --pack . --profile node16 --profile esm-only",
     "tsc": "tsc",
     "lint": "eslint --ext=js,md,html .",
     "today": "./bin/bahai-date-api.js",
@@ -26,7 +28,7 @@
     "test": "echo \"Error: No test specified\" && exit 1"
   },
   "engines": {
-    "node": "^20.11.0 || >=22.16.0"
+    "node": "^22.16.0 || >= 24.0.0"
   },
   "repository": {
     "type": "git",
@@ -47,23 +49,23 @@
   },
   "homepage": "https://github.com/dragfyre/bahai-date-api#readme",
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.2",
+    "@arethetypeswrong/cli": "^0.18.5",
     "@types/body-parser": "^1.19.6",
     "@types/express": "^5.0.6",
-    "@types/luxon": "^3.7.1",
-    "@types/node": "^25.6.0",
-    "command-line-publish": "^1.1.0",
-    "eslint": "^9.39.1",
-    "eslint-config-ash-nazg": "^39.8.0",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.5",
+    "command-line-publish": "^2.0.0",
+    "eslint": "^10.13.0",
+    "eslint-config-ash-nazg": "^43.2.4",
     "nodemon": "^3.1.14",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "badidate": "^3.1.1",
-    "body-parser": "^2.2.2",
-    "command-line-basics": "^3.0.0",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.4.0",
+    "body-parser": "^2.3.0",
+    "command-line-basics": "^4.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
     "luxon": "^3.7.2"
   }
 }

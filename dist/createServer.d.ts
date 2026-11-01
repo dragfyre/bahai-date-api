@@ -1,4 +1,3 @@
-export default createServer;
 /**
  * @param {{
  *   app?: import('express').Application
@@ -10,9 +9,10 @@ export default createServer;
  * @returns {import('express').Application}
  */
 declare function createServer({ app, rateLimit }?: {
-    app?: import("express").Application;
+    app?: import('express').Application;
     rateLimit?: {
         windowMs: number;
         max: number;
     };
-}): import("express").Application;
+}): import('express').Application;
+export default createServer;

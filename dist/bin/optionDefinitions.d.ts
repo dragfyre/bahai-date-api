@@ -10,17 +10,18 @@ declare const optionDefinitions: ({
     description: string;
     typeLabel: string;
 } | {
-    name: string;
-    type: BooleanConstructor;
-    description: string;
     alias?: undefined;
     defaultOption?: undefined;
     typeLabel?: undefined;
+    name: string;
+    type: BooleanConstructor;
+    description: string;
 })[];
 declare const cliSections: ({
     content: string;
     optionList?: undefined;
 } | {
+    content?: undefined;
     optionList: ({
         name: string;
         alias: string;
@@ -29,13 +30,12 @@ declare const cliSections: ({
         description: string;
         typeLabel: string;
     } | {
-        name: string;
-        type: BooleanConstructor;
-        description: string;
         alias?: undefined;
         defaultOption?: undefined;
         typeLabel?: undefined;
+        name: string;
+        type: BooleanConstructor;
+        description: string;
     })[];
-    content?: undefined;
 })[];
 export { optionDefinitions as definitions, cliSections as sections };

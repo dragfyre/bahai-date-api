@@ -43,9 +43,9 @@ function createDateObject (dte, {
 }
 
 /**
-* @param {string|undefined} tz
-* @returns {string|undefined}
-*/
+ * @param {string|undefined} tz
+ * @returns {string|undefined}
+ */
 function sanitizeTimeZone (tz) {
   if (tz === undefined) {
     return undefined;
@@ -78,7 +78,7 @@ function sanitizeFloat (s) {
     // Will allow default above to be used
     return undefined;
   }
-  return Number.parseFloat(s);
+  return Number(s);
 }
 
 /**
@@ -86,11 +86,11 @@ function sanitizeFloat (s) {
  * @returns {Integer}
  */
 function sanitizeInteger (s) {
-  if (s === '' || s === undefined || s === null || s === false ||
-    Number.isNaN(Number(s))) {
-    return 0;
-  }
-  return Number.parseInt(s);
+  return s === '' || s === undefined || s === null ||
+    s === false || Number.isNaN(Number(s))
+    ? 0
+    // eslint-disable-next-line unicorn/prefer-number-coercion -- Convenient
+    : Number.parseInt(s, 10);
 }
 
 /**
@@ -103,30 +103,30 @@ function test (req, res) {
 }
 
 /**
-* @typedef {object} BadiDateInfo
-* @property {string} message
-* @property {object} badi_date
-* @property {Integer} badi_date.year
-* @property {Integer} badi_date.month
-* @property {Integer} badi_date.day
-* @property {string} badi_date.month_name
-* @property {string} badi_date.timezone_id
-* @property {object} greg_date
-* @property {Integer} greg_date.year
-* @property {Integer} greg_date.month
-* @property {Integer} greg_date.day
-* @property {Integer} greg_date.hour
-* @property {Integer} greg_date.minute
-* @property {Integer} greg_date.second
-* @property {Integer} greg_date.timezoneOffset
-*/
+ * @typedef {object} BadiDateInfo
+ * @property {string} message
+ * @property {object} badi_date
+ * @property {Integer} badi_date.year
+ * @property {Integer} badi_date.month
+ * @property {Integer} badi_date.day
+ * @property {string} badi_date.month_name
+ * @property {string} badi_date.timezone_id
+ * @property {object} greg_date
+ * @property {Integer} greg_date.year
+ * @property {Integer} greg_date.month
+ * @property {Integer} greg_date.day
+ * @property {Integer} greg_date.hour
+ * @property {Integer} greg_date.minute
+ * @property {Integer} greg_date.second
+ * @property {Integer} greg_date.timezoneOffset
+ */
 
 /**
-* @typedef {object} BadiDateResponse
-* @property {DateTime} now
-* @property {LocalBadiDate} nowBadi
-* @property {BadiDateInfo} json
-*/
+ * @typedef {object} BadiDateResponse
+ * @property {DateTime} now
+ * @property {LocalBadiDate} nowBadi
+ * @property {BadiDateInfo} json
+ */
 
 /**
  * @param {Partial<DateConfig>} dateObj

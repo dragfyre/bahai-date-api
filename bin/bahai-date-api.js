@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 
+import {join} from 'node:path';
 import {cliBasics} from 'command-line-basics';
 import {
   getDate, getTodayJSON
 } from '../api/controllers/bDateController.js';
 
 const optionDefinitions = await cliBasics(
-  import.meta.dirname + '/optionDefinitions.js',
+  join(import.meta.dirname, '/optionDefinitions.js'),
   {
-    packageJsonPath: import.meta.dirname + '/../package.json'
+    packageJsonPath: join(import.meta.dirname, '/../package.json')
   }
 );
 

@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+
+# Allow only one release run at a time.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # 1. Maintain a release PR that bumps package.json and updates CHANGES.md
+  #    from Conventional Commits. Merging that PR tags the commit and
+  #    publishes a GitHub release.
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          # Uses release-please-config.json / .release-please-manifest.json
+          # from the repo root.
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  # 2. When a GitHub release was just created, rebuild dist/ and publish to npm
+  #    using npm trusted publishing (OIDC) -- no NPM_TOKEN secret required.
+  npm-publish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required for npm trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Build declarations (tsc)
+        run: pnpm run tsc
+      # npm trusted publishing (OIDC + automatic provenance) needs npm >= 11.5.1
+      - name: Upgrade npm
+        run: npm install --global npm@latest
+      - name: Publish to npm
+        run: npm publish
